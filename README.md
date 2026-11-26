@@ -90,24 +90,3 @@ theatre-management-system/
 └── static/
     └── style.css
 ```
-
-## Suggested screenshots for GitHub
-
-Capture:
-1. Upcoming shows page
-2. Seat selection page with available and booked seats
-3. Booking confirmation message
-4. Booking records page
-
-Add them to a `screenshots/` folder and embed them here using Markdown.
-
-## Limitations / future improvements
-
-- No login or role-based access control
-- No payment gateway
-- No cancellation/refund workflow in the UI
-- No show-time overlap calculation based on movie duration
-- Demo uses SQLite; PostgreSQL would be preferable for a multi-instance deployment
-- Booking reference is an integer ID, not a secure public token
-
-These are deliberate scope limits for a small academic DBMS showcase.
