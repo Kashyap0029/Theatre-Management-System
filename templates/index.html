@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Now Showing · ReelBook{% endblock %}
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">YOUR MOVIE NIGHT STARTS HERE</p>
+    <h1>Find your next<br><span>big-screen moment.</span></h1>
+    <p class="muted">Browse available shows and reserve your seat.</p>
+  </section>
+  <div class="section-heading"><h2>Upcoming shows</h2><span>{{ shows|length }} scheduled</span></div>
+  <div class="show-grid">
+    {% for show in shows %}
+      <article class="show-card">
+        <div class="poster"><span>REELBOOK</span><strong>{{ show.title[0] }}</strong></div>
+        <div class="card-body">
+          <p class="eyebrow">{{ show.language }} · {{ show.duration_minutes }} MIN</p>
+          <h3>{{ show.title }}</h3>
+          <p class="muted">{{ show.theatre_name }}, {{ show.city }}</p>
+          <p class="show-time">{{ show.show_time }}</p>
+          <div class="card-bottom"><strong>₹{{ "%.0f"|format(show.price) }}</strong><a class="button" href="{{ url_for('show_detail', show_id=show.id) }}">Select seats</a></div>
+        </div>
+      </article>
+    {% else %}
+      <p>No shows are scheduled. Run <code>python seed.py</code> to load demo data.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

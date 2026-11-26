@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ show.title }} · ReelBook{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← All shows</a>
+<div class="detail-layout">
+  <section>
+    <p class="eyebrow">NOW BOOKING</p>
+    <h1>{{ show.title }}</h1>
+    <p class="muted">{{ show.language }} · {{ show.duration_minutes }} min · {{ show.theatre_name }}, {{ show.city }}</p>
+    <p class="show-time">{{ show.show_time }}</p>
+    <h2 class="seat-title">Choose a seat</h2>
+    <div class="screen">SCREEN</div>
+    <div class="seat-grid">
+      {% for seat in seats %}
+        <label class="seat {% if seat.booked %}booked{% elif seat.seat_type == 'PREMIUM' %}premium{% endif %}">
+          <input type="radio" name="seat_id" value="{{ seat.id }}" form="booking-form" {% if seat.booked %}disabled{% endif %} required>
+          <span>{{ seat.seat_number }}</span>
+        </label>
+      {% endfor %}
+    </div>
+    <div class="legend"><span>Available</span><span class="premium-key">Premium</span><span class="booked-key">Booked</span></div>
+  </section>
+  <aside class="booking-panel">
+    <h2>Complete booking</h2>
+    <p class="muted">Ticket price <strong>₹{{ "%.0f"|format(show.price) }}</strong></p>
+    <form id="booking-form" method="post" action="{{ url_for('book') }}">
+      <input type="hidden" name="show_id" value="{{ show.id }}">
+      <label>Your name<input name="name" placeholder="Full name" required></label>
+      <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+      <button class="button full" type="submit">Confirm booking</button>
+    </form>
+    <p class="tiny">A seat is confirmed only after the database transaction succeeds.</p>
+  </aside>
+</div>
+{% endblock %}

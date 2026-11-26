@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Bookings · ReelBook{% endblock %}
+{% block content %}
+<p class="eyebrow">ADMIN VIEW</p><h1>Booking records</h1>
+<div class="table-wrap"><table>
+<thead><tr><th>Ref.</th><th>Customer</th><th>Movie / Theatre</th><th>Show time</th><th>Seat</th><th>Status</th></tr></thead>
+<tbody>
+{% for b in bookings %}
+<tr><td>#{{ b.id }}</td><td>{{ b.full_name }}<small>{{ b.email }}</small></td><td>{{ b.title }}<small>{{ b.theatre_name }}</small></td><td>{{ b.show_time }}</td><td>{{ b.seat_number }}</td><td><span class="status">{{ b.status }}</span></td></tr>
+{% else %}<tr><td colspan="6">No bookings yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
